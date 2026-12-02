@@ -1,6 +1,7 @@
 """Command-line arguments and dispatch for the benchmark."""
 
 import argparse
+import json
 from pathlib import Path
 
 from imagebench.constants.benchmark import COLD, WARM
@@ -8,6 +9,7 @@ from imagebench.constants.comfy import DEFAULT_TIMEOUT_S
 from imagebench.evaluators.compbench import export_compbench, import_compbench
 from imagebench.evaluators.hps import evaluate_hps
 from imagebench.evaluators.ocr import evaluate_ocr
+from imagebench import llm
 from imagebench.plan import load, make_jobs
 from imagebench.report import report
 from imagebench.runner import run
@@ -16,7 +18,7 @@ __all__ = ["main"]
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="OboroLabs model benchmarks with ComfyUI.")
+    parser = argparse.ArgumentParser(description="OboroLabs model benchmarks.")
     commands = parser.add_subparsers(dest="command", required=True)
 
     plan_parser = commands.add_parser("plan", help="Validate a config and list warm job IDs.")
@@ -57,6 +59,10 @@ def _build_parser() -> argparse.ArgumentParser:
     compbench_import = commands.add_parser("compbench-import", help="Convert CompBench++ CLIP results to a scores CSV.")
     compbench_import.add_argument("bundle", type=Path)
     compbench_import.add_argument("output", type=Path, help="Destination scores CSV.")
+    for name, help_text in (("llm-report", "Compare qualified language-model timings."),
+                            ("llm-export", "Normalize qualified measurements for sharing.")):
+        command = commands.add_parser(name, help=help_text)
+        command.add_argument("samples", type=Path, help="Local Stage 3 sample array or portable measurement bundle.")
     return parser
 
 
@@ -98,9 +104,15 @@ def main() -> None:
             evaluate_ocr(args.run_dir, args.references, args.output)
         elif args.command == "hps":
             evaluate_hps(args.run_dir, args.checkpoint, args.output)
+        elif args.command in ("llm-report", "llm-export"):
+            bundle = llm.read_measurements(json.loads(args.samples.read_text(encoding="utf-8")))
+            result = llm.report(bundle) if args.command == "llm-report" else bundle
+            print(json.dumps(result, indent=2, allow_nan=False))
         elif args.command == "compbench-export":
             export_compbench(args.run_dir, args.prompts, args.bundle)
         else:
             import_compbench(args.bundle, args.output)
-    except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, OverflowError) as exc:
+        if args.command in ("llm-report", "llm-export"):
+            parser.exit(1, "imagebench: unreadable or invalid language model measurements\n")
         parser.exit(1, f"imagebench: {exc}\n")

@@ -4,7 +4,7 @@
 
 [Русская версия](README.ru.md)
 
-OboroLabs is a toolkit for reproducible model benchmarks. The first benchmark compares text-to-image profiles in ComfyUI on the same prompts, seeds, and image sizes. It measures generation latency and combines verified runs with scores from external evaluators.
+OboroLabs compares image generation profiles in ComfyUI and reports language model timings from ThunderLLM or Model Improvement Lab. Image runs share prompts, seeds and dimensions. Language model reports pair matching workloads and measure prefill, decode and wall time.
 
 ## Quick start
 
@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 oborolabs --help
 ```
 
-Set up [ComfyUI and a checkpoint](docs/en/running.md#install-comfyui), then run the [first benchmark](docs/en/running.md#run-a-smoke-benchmark) with the included smoke config.
+For an offline language model report, run `oborolabs llm-report examples/runtime-measurements.json` from the checkout. For image generation, set up [ComfyUI and a checkpoint](docs/en/running.md#install-comfyui) and run the [smoke benchmark](docs/en/running.md#run-a-smoke-benchmark).
 
 ## Language model timings
 

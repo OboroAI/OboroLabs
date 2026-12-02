@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "OboroLabs"
 version = "0.1.0"
-description = "Reproducible model benchmarks, starting with text-to-image generation in ComfyUI"
+description = "Reproducible image generation benchmarks and matched language model throughput reports"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []

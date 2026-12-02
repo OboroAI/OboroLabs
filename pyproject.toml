@@ -5,10 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "OboroLabs"
 version = "0.1.0"
-description = "Reproducible image generation benchmarks and matched language model throughput reports"
+description = "Benchmarks for music retrieval, ComfyUI image generation and language model throughput"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
+
+[project.optional-dependencies]
+music = ["numpy>=1.26,<3"]
 
 [project.scripts]
 oborolabs = "imagebench.cli:main"

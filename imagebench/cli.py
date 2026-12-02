@@ -63,6 +63,11 @@ def _build_parser() -> argparse.ArgumentParser:
                             ("llm-export", "Normalize qualified measurements for sharing.")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("samples", type=Path, help="Local Stage 3 sample array or portable measurement bundle.")
+    music = commands.add_parser("music-test", help="Test a music retrieval profile on held-out SBS comparisons.")
+    music.add_argument("dataset", type=Path, help="SBS-Music-Training dataset directory.")
+    music.add_argument("--profile", required=True, choices=("mert", "mert-mixed", "clap", "music-clap", "muq", "hybrid", "custom"))
+    music.add_argument("--axis", required=True, help="Similarity label, e.g. genre, melody or drum_rhythm.")
+    music.add_argument("--weights", type=Path, help="Compare a Model Improvement Lab JSON head with its baseline.")
     return parser
 
 
@@ -108,6 +113,14 @@ def main() -> None:
             bundle = llm.read_measurements(json.loads(args.samples.read_text(encoding="utf-8")))
             result = llm.report(bundle) if args.command == "llm-report" else bundle
             print(json.dumps(result, indent=2, allow_nan=False))
+        elif args.command == "music-test":
+            try:
+                from imagebench.music import evaluate
+            except ModuleNotFoundError as exc:
+                if exc.name != "numpy":
+                    raise
+                parser.exit(1, "music-test requires NumPy. Install the music extra with: pip install '.[music]'\n")
+            print(json.dumps(evaluate(args.dataset, args.profile, args.axis, args.weights), indent=2, allow_nan=False))
         elif args.command == "compbench-export":
             export_compbench(args.run_dir, args.prompts, args.bundle)
         else:

@@ -2,7 +2,7 @@
 
 [OboroLabs](../../README.md) · [Русская версия](../ru/development.md)
 
-The benchmark client uses the Python 3.11+ standard library. The installed `oborolabs` command and `python3 -m imagebench` run the same CLI.
+The base client uses the Python 3.11+ standard library. Install `.[music]` to run the NumPy music benchmarks and their tests. The installed `oborolabs` command and `python3 -m imagebench` run the same CLI.
 
 - [CLI](../../imagebench/cli.py) dispatches commands. [Planning](../../imagebench/plan.py) validates config and enumerates jobs. [Workflow binding](../../imagebench/workflow.py) fills the API graph.
 - [Runner](../../imagebench/runner.py) coordinates warm-up and resume. The [ComfyUI client](../../imagebench/comfy.py) measures HTTP requests, and [storage](../../imagebench/storage.py) owns locking, integrity checks, and writes.

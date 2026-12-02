@@ -4,7 +4,7 @@
 
 [Русская версия](README.ru.md)
 
-OboroLabs compares image generation profiles in ComfyUI and reports language model timings from ThunderLLM or Model Improvement Lab. Image runs share prompts, seeds and dimensions. Language model reports pair matching workloads and measure prefill, decode and wall time.
+OboroLabs tests music retrieval, image generation and language model inference. It measures whether an audio encoder or a CLAP/MERT ranker picks the labeled match for a musical feature. It also compares ComfyUI profiles on fixed prompts and seeds, and reports prefill, decode and wall time for matched language model workloads.
 
 ## Quick start
 
@@ -18,6 +18,23 @@ oborolabs --help
 ```
 
 For an offline language model report, run `oborolabs llm-report examples/runtime-measurements.json` from the checkout. For image generation, set up [ComfyUI and a checkpoint](docs/en/running.md#install-comfyui) and run the [smoke benchmark](docs/en/running.md#run-a-smoke-benchmark).
+
+## Test music retrieval
+
+Install the NumPy extra and set `SBS` to the directory containing the SBS-Music-Training files. Run an encoder baseline, then test a distance head trained on the same bank in Model Improvement Lab.
+
+```bash
+python -m pip install '.[music]'
+export SBS=/path/to/SBS-Music-Training
+oborolabs music-test "$SBS" --profile mert --axis genre
+oborolabs music-test "$SBS" --profile mert --axis genre --weights genre.json
+```
+
+Each test triplet names an anchor, a preferred clip and a distractor. The report counts wins, losses and ties on the held-out split. For `overall`, two orientations of a listener judgment count as one decision. On the SBS core genre split, unadapted last-layer MERT picked the labeled clip in 205 of 706 comparisons. These counts describe the supplied candidates for that feature.
+
+`mert`, `mert-mixed`, `clap` and `music-clap` use the core bank. `muq --axis melody` uses the Meertens field recordings. `hybrid` combines CLAP and MERT ranks on the same candidate list and compares a supplied RRF head with equal weights. `custom` accepts a bank from your own encoder. The music command runs offline on saved vectors or ranks.
+
+[Training and runnable example](https://github.com/biscet/Model-Improvement-Lab#readme) · [Music input format and metrics](docs/en/music.md)
 
 ## Language model timings
 
@@ -54,7 +71,3 @@ oborolabs llm-report examples/runtime-measurements.json
 - [Resume runs, read reports, and import evaluator scores](docs/en/results.md)
 - [Score images with Tesseract, T2I-CompBench++, and HPS v2.0](docs/en/evaluators.md)
 - [Code layout and tests](docs/en/development.md)
-
-## What's next
-
-OboroLabs will grow into a broader model benchmarking library. We plan to add more model workloads, execution backends, and evaluation methods over time.

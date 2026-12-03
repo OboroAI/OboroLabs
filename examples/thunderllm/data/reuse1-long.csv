@@ -1,0 +1,3 @@
+case,status,planned_input_tokens,planned_context,planned_kv
+layer,deferred,130943,131072,q8_0
+single-v100,deferred,130943,131072,q8_0

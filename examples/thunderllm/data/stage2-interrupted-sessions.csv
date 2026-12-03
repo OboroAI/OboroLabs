@@ -1,0 +1,2 @@
+status,task,block,index,case,model_turns_forwarded,known_generated_tokens_lower_bound
+operator_interrupted,incident-triage,1,6,layer,5,3146

@@ -1,0 +1,3 @@
+case,mode,model_latency_sum_seconds,n_turns,replay_elapsed_seconds,runtime_qualification,trace
+single-v100,warm,41.144987995998235,3,41.24343210200459,unqualified,reasoning
+single-v100,warm,30.899787233000097,3,31.03672137400281,unqualified,coding

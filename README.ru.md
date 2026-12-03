@@ -38,6 +38,8 @@ oborolabs music-test "$SBS" --profile mert --axis genre --weights genre.json
 
 ## Измерения языковых моделей
 
+[Исторические измерения ThunderLLM](examples/thunderllm/README.ru.md) охватывают этапы 1–4 и девять направлений исследований. Офлайн-анализ показывает попарные изменения, неполные прогоны и расхождения вывода.
+
 Для массива измерений ThunderLLM Stage 3 или экспорта Model Improvement Lab
 выполните `oborolabs llm-report samples.json`. Команда
 `oborolabs llm-export samples.json > portable.json` сохраняет проверенные

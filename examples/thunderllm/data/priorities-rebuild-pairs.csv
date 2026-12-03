@@ -1,0 +1,3 @@
+placement,workload,identical_output
+single-v100,coding,True
+single-v100,reasoning,True

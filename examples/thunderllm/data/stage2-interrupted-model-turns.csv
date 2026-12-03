@@ -1,0 +1,6 @@
+cohort,task,case,index,status,inference_forwarded,actual_input_tokens,processed_prefill_tokens,cached_tokens,generated_tokens,wall_seconds,prefill_seconds,decode_seconds,finish_reason
+operator_interrupted_unscored,incident-triage,layer,1,completed,True,4560,4560,0,83,13.538422687001002,9.256319,4.273148,tool_calls
+operator_interrupted_unscored,incident-triage,layer,2,completed,True,4773,131,4642,127,7.143376583997451,0.572354,6.561954,tool_calls
+operator_interrupted_unscored,incident-triage,layer,3,completed,True,7154,2255,4899,458,28.790214563996415,4.812117,23.967436000000003,tool_calls
+operator_interrupted_unscored,incident-triage,layer,4,completed,True,7871,260,7611,2478,131.89998930900038,0.904788,130.98325,tool_calls
+operator_interrupted_unscored,incident-triage,layer,5,failed,True,,,,,,,,

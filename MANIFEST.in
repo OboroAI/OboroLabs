@@ -2,3 +2,8 @@ include README.ru.md requirements.txt requirements-compbench.txt requirements-hp
 include assets/oborolabs.png
 recursive-include docs *.md
 recursive-include examples *.json *.csv
+recursive-include examples/thunderllm *.md *.py
+include tools/thunderllm/LICENSE tools/thunderllm/README.md tools/thunderllm/.gitignore
+include tools/thunderllm/configs/host.json tools/thunderllm/prompts/corpus.txt
+include tools/thunderllm/scripts/*.py tools/thunderllm/scripts/*.cu
+include tools/thunderllm/tests/test_harness.py

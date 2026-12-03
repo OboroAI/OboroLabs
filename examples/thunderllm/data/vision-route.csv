@@ -1,0 +1,5 @@
+profile,complete,label,tool_count,input_tokens,native_prompt_evaluated,native_cached,output_tokens,ui_seconds,ui_first_dom_seconds,token_counts_match,cache_n,prompt_n,prompt_ms,prompt_per_second,predicted_n,predicted_ms,predicted_per_second,draft_n,draft_n_accepted,passes_long_reuse,retained_full_input,auxiliary_completed_before_followup,provider_first_visible_seconds,provider_total_seconds,processed_at_abort
+dual,True,first,9,120541,120541,0,72,214.30200004577637,207.57599997520447,True,0,120541,204623.679,589.0862709002511,72,3434.798,20.670793449862266,60,51,True,True,True,,,
+dual,True,continuation,9,120690,78,120612,38,7.723999977111816,2.739000082015991,True,120612,78,621.088,125.58606831882118,38,1931.874,19.152387785124702,45,22,True,True,True,2.4295878410339355,4.360480546951294,
+single,True,first,9,120541,120541,0,72,202.51399993896484,196.17400002479553,True,0,120541,193005.928,624.5455839055886,72,3096.371,22.93006878051758,60,51,,,,194.39793491363525,197.5308084487915,
+single,False,continuation,,120690,,0,0,,,,,,,,,,,,,,,,,,39936

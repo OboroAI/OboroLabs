@@ -1,0 +1,4 @@
+profile,complete,label,tool_count,input_tokens,native_prompt_evaluated,native_cached,output_tokens,ui_seconds,ui_first_dom_seconds,provider_first_visible_seconds,provider_total_seconds,token_counts_match,cache_n,prompt_n,prompt_ms,prompt_per_second,predicted_n,predicted_ms,predicted_per_second,draft_n,draft_n_accepted,passes_long_reuse,retained_full_input,auxiliary_completed_before_followup,processed_at_abort
+selected-pair,True,first,9,120541,120541,0,72,223.25500011444092,217.00099992752075,214.99075770378113,217.6337594985962,True,0,120541,213998.971,563.2784094088004,72,2640.014,26.89379677532013,70,57,True,True,False,
+selected-pair,True,continuation,9,120690,78,120612,38,6.549999952316284,1.6430001258850098,1.4342095851898193,3.238757610321045,True,120612,78,794.282,98.2018980664298,38,1684.452,21.96560068200222,55,26,True,True,False,
+dio-only,False,cold,,120541,,,0,,,,,,,,,,,,,,,,,,115968

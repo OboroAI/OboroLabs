@@ -1,0 +1,7 @@
+block,request,slot,input_tokens,cached_tokens,processed_tokens,output_tokens,prefill_ms,decode_ms,wall_seconds,draft_proposed,draft_accepted
+layer-original,coding,0,2944,0,2944,128,5952.357,6647.094,12.621159126996645,0,0
+layer-original,reasoning,0,2944,0,2944,128,5830.47,6576.622,12.413463179000246,0,0
+single-v100-clean,coding,0,2944,0,2944,128,7931.709,5568.73,13.52012371300225,0,0
+single-v100-clean,reasoning,0,2944,0,2944,128,7037.178,5530.206,12.573431868004263,0,0
+single-v100-original,coding,0,2944,0,2944,128,7118.118,5563.215,12.69948968099925,0,0
+single-v100-original,reasoning,0,2944,0,2944,128,7024.918,5520.11,12.550679553001828,0,0

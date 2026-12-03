@@ -8,10 +8,10 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
-from imagebench.constants.comfy import DEFAULT_TIMEOUT_S, POLL_INTERVAL_S, REQUEST_TIMEOUT_S
-from imagebench.types.benchmark import Job
-from imagebench.types.comfy import ImageResult, Workflow
-from imagebench.workflow import bind_workflow
+from bench.constants.comfy import DEFAULT_TIMEOUT_S, POLL_INTERVAL_S, REQUEST_TIMEOUT_S
+from bench.types.benchmark import Job
+from bench.types.comfy import ImageResult, Workflow
+from bench.workflow import bind_workflow
 
 __all__ = ["Comfy", "ImageResult"]
 

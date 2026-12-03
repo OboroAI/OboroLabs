@@ -2,8 +2,8 @@
 
 import unittest
 
-from imagebench.constants.benchmark import COLD, WARM
-from imagebench.timing import percentile, summarize_timing
+from bench.constants.benchmark import COLD, WARM
+from bench.timing import percentile, summarize_timing
 from tests.fixtures import job_for, record_for
 
 

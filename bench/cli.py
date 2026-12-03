@@ -4,15 +4,15 @@ import argparse
 import json
 from pathlib import Path
 
-from imagebench.constants.benchmark import COLD, WARM
-from imagebench.constants.comfy import DEFAULT_TIMEOUT_S
-from imagebench.evaluators.compbench import export_compbench, import_compbench
-from imagebench.evaluators.hps import evaluate_hps
-from imagebench.evaluators.ocr import evaluate_ocr
-from imagebench import llm
-from imagebench.plan import load, make_jobs
-from imagebench.report import report
-from imagebench.runner import run
+from bench.constants.benchmark import COLD, WARM
+from bench.constants.comfy import DEFAULT_TIMEOUT_S
+from bench.evaluators.compbench import export_compbench, import_compbench
+from bench.evaluators.hps import evaluate_hps
+from bench.evaluators.ocr import evaluate_ocr
+from bench import llm
+from bench.plan import load, make_jobs
+from bench.report import report
+from bench.runner import run
 
 __all__ = ["main"]
 
@@ -115,7 +115,7 @@ def main() -> None:
             print(json.dumps(result, indent=2, allow_nan=False))
         elif args.command == "music-test":
             try:
-                from imagebench.music import evaluate
+                from bench.music import evaluate
             except ModuleNotFoundError as exc:
                 if exc.name != "numpy":
                     raise
@@ -127,5 +127,5 @@ def main() -> None:
             import_compbench(args.bundle, args.output)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, OverflowError) as exc:
         if args.command in ("llm-report", "llm-export"):
-            parser.exit(1, "imagebench: unreadable or invalid language model measurements\n")
-        parser.exit(1, f"imagebench: {exc}\n")
+            parser.exit(1, "bench: unreadable or invalid language model measurements\n")
+        parser.exit(1, f"bench: {exc}\n")

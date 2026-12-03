@@ -2,7 +2,7 @@
 
 from typing import NamedTuple, TypeAlias, TypedDict
 
-from imagebench.types.benchmark import Phase
+from bench.types.benchmark import Phase
 
 
 class ScoreGroup(NamedTuple):

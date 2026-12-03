@@ -9,8 +9,9 @@ import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'scripts'))
-import bench
+# Keep the standalone harness distinct from the OboroLabs bench package.
+with patch.object(sys, "path", [str(ROOT), str(ROOT / "scripts"), *sys.path]):
+    from scripts import bench
 
 GOOD='load_tensors: offloaded 66/66 layers to GPU\nload_tensors: CUDA0 model buffer size = 22000.00 MiB\n'
 

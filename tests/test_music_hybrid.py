@@ -13,7 +13,7 @@ except ImportError:
 @unittest.skipIf(np is None, "Install the music extra to test Hybrid")
 class HybridBenchmarkTest(unittest.TestCase):
     def test_grouped_accuracy_and_weight_provenance(self):
-        from imagebench.music_hybrid import evaluate_hybrid
+        from bench.music_hybrid import evaluate_hybrid
 
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

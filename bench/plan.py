@@ -5,7 +5,7 @@ from collections.abc import Iterator, Mapping
 from pathlib import Path
 from typing import cast
 
-from imagebench.constants.benchmark import (
+from bench.constants.benchmark import (
     ITEM_ID_PATTERN,
     MAX_DIMENSION,
     MAX_SEED,
@@ -14,9 +14,9 @@ from imagebench.constants.benchmark import (
     SHA256_PATTERN,
     WARM,
 )
-from imagebench.types.benchmark import Case, Job, Phase, Plan, Profile
-from imagebench.types.comfy import Workflow
-from imagebench.workflow import load_workflow, substitute
+from bench.types.benchmark import Case, Job, Phase, Plan, Profile
+from bench.types.comfy import Workflow
+from bench.workflow import load_workflow, substitute
 
 __all__ = ["load", "make_jobs", "primer_seed", "substitute"]
 

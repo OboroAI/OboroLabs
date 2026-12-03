@@ -14,7 +14,10 @@ dependencies = []
 music = ["numpy>=1.26,<3"]
 
 [project.scripts]
-oborolabs = "imagebench.cli:main"
+oborolabs = "bench.cli:main"
+
+[tool.setuptools]
+py-modules = ["imagebench"]
 
 [tool.setuptools.packages.find]
-include = ["imagebench", "imagebench.*"]
+include = ["bench", "bench.*"]

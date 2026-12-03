@@ -12,9 +12,9 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import cast
 
-from imagebench.constants.benchmark import COLD, MANIFEST_NAME, PNG_SIGNATURE, WORKFLOW_NAME
-from imagebench.types.benchmark import Job, Record, RunManifest
-from imagebench.types.comfy import ImageResult
+from bench.constants.benchmark import COLD, MANIFEST_NAME, PNG_SIGNATURE, WORKFLOW_NAME
+from bench.types.benchmark import Job, Record, RunManifest
+from bench.types.comfy import ImageResult
 
 __all__ = [
     "atomic",

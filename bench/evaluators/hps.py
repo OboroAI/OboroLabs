@@ -7,12 +7,12 @@ from importlib import import_module
 from importlib.metadata import version
 from pathlib import Path
 
-from imagebench.constants.evaluators import HPS_CHECKPOINT_REVISION, HPS_CHECKPOINT_SHA256, HPS_MODEL_VERSION, HPS_SCALE
-from imagebench.constants.report import SCORE_FIELDS
-from imagebench.evaluators.records import warm_records
-from imagebench.storage import csv_file, writer
-from imagebench.types.benchmark import Record
-from imagebench.types.evaluators import ScoreRow
+from bench.constants.evaluators import HPS_CHECKPOINT_REVISION, HPS_CHECKPOINT_SHA256, HPS_MODEL_VERSION, HPS_SCALE
+from bench.constants.report import SCORE_FIELDS
+from bench.evaluators.records import warm_records
+from bench.storage import csv_file, writer
+from bench.types.benchmark import Record
+from bench.types.evaluators import ScoreRow
 
 
 def evaluate_hps(directory: Path, checkpoint: Path, output: Path) -> None:

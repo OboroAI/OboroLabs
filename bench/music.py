@@ -136,7 +136,7 @@ def _summary(credit: np.ndarray) -> dict:
 
 def evaluate(dataset: Path, profile: str, axis: str, weights: Path | None) -> dict:
     if profile == "hybrid":
-        from imagebench.music_hybrid import evaluate_hybrid
+        from bench.music_hybrid import evaluate_hybrid
 
         return evaluate_hybrid(dataset, axis, weights)
 

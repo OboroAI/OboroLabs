@@ -75,7 +75,7 @@ class BenchmarkTest(unittest.TestCase):
     def invoke(self, *args: str | Path, ok: bool = True) -> subprocess.CompletedProcess[str]:
         """Run the benchmark as a subprocess from the project root."""
         result = subprocess.run(
-            [sys.executable, "-m", "imagebench", *map(str, args)],
+            [sys.executable, "-m", "bench", *map(str, args)],
             cwd=self.project_root,
             capture_output=True,
             text=True,

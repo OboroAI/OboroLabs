@@ -3,8 +3,8 @@
 import struct
 import zlib
 
-from imagebench.constants.benchmark import WARM
-from imagebench.types.benchmark import Job, Phase, Record
+from bench.constants.benchmark import WARM
+from bench.types.benchmark import Job, Phase, Record
 
 
 def job_for(profile: str, case_id: str, *, width: int = 64, phase: Phase = WARM) -> Job:

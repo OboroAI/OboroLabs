@@ -1,0 +1,17 @@
+case,mode,model_latency_sum_seconds,n_turns,replay_elapsed_seconds,runtime_qualification,trace
+layer,cold,68.98982155800331,3,69.11388882900064,qualified,reasoning
+layer,cold,51.79233411200403,3,51.93020507199981,qualified,coding
+layer,warm,40.515967168990755,3,40.67568988898711,qualified,reasoning
+layer,warm,31.881492936998256,3,31.976349894001032,qualified,coding
+single-v100,warm,41.41857465200883,3,41.524289085995406,qualified,reasoning
+single-v100,warm,31.189200791995972,3,31.28862075699726,qualified,coding
+single-v100,cold,77.57222480200289,3,77.71576867099793,qualified,reasoning
+single-v100,cold,56.07223912999325,3,56.16675025600125,qualified,coding
+single-v100,warm,41.153058410011,3,41.251874756999314,qualified,reasoning
+single-v100,warm,30.900944066990633,3,30.998124293997535,qualified,coding
+layer,warm,40.44899235398043,3,40.57291599099699,qualified,reasoning
+layer,warm,32.049314962976496,3,32.17701804699027,qualified,coding
+single-v100,warm,41.535427775015705,3,41.626220035992446,qualified,reasoning
+single-v100,warm,31.229027201014105,3,31.371527953000623,qualified,coding
+layer,warm,40.6029491389927,3,40.71979328899761,qualified,reasoning
+layer,warm,31.898541104994365,3,31.994077084003948,qualified,coding

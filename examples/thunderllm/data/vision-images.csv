@@ -1,0 +1,3 @@
+mode,delta_tokens,correct,upload_http_status,image_bytes,wall_s,ingress_valid
+with-presearch,102,True,200,1714,20.128,True
+no-presearch,102,True,200,1714,10.543,True

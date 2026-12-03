@@ -38,6 +38,8 @@ Each test triplet names an anchor, a preferred clip and a distractor. The report
 
 ## Language model timings
 
+[Historical ThunderLLM measurements](examples/thunderllm/README.md) cover Stages 1–4 and nine research series. The offline analysis includes paired changes, incomplete runs and output differences.
+
 With a ThunderLLM Stage 3 sample array or a Model Improvement Lab `benchmark-export` file:
 
 ```bash

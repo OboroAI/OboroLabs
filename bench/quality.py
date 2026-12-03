@@ -7,10 +7,10 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from statistics import mean, median
 
-from imagebench.constants.benchmark import WARM
-from imagebench.constants.report import PAIR_FIELDS, QUALITY_FIELDS, SCORE_FIELDS
-from imagebench.types.benchmark import Record
-from imagebench.types.report import CaseScore, ScoreGroup, ScoreGroups, ScoreSummaryRow
+from bench.constants.benchmark import WARM
+from bench.constants.report import PAIR_FIELDS, QUALITY_FIELDS, SCORE_FIELDS
+from bench.types.benchmark import Record
+from bench.types.report import CaseScore, ScoreGroup, ScoreGroups, ScoreSummaryRow
 
 __all__ = ["PAIR_FIELDS", "QUALITY_FIELDS", "load_scores", "summarize"]
 

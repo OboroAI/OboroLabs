@@ -8,15 +8,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from imagebench.constants.benchmark import COLD
-from imagebench.evaluators.compbench import export_compbench, import_compbench
-from imagebench.evaluators.hps import evaluate_hps
-from imagebench.evaluators.ocr import evaluate_ocr
-from imagebench.plan import load, make_jobs
-from imagebench.quality import load_scores
-from imagebench.storage import json_bytes, load_record, prepare_run, save_record, sha
-from imagebench.types.benchmark import RunManifest
-from imagebench.types.comfy import ImageResult
+from bench.constants.benchmark import COLD
+from bench.evaluators.compbench import export_compbench, import_compbench
+from bench.evaluators.hps import evaluate_hps
+from bench.evaluators.ocr import evaluate_ocr
+from bench.plan import load, make_jobs
+from bench.quality import load_scores
+from bench.storage import json_bytes, load_record, prepare_run, save_record, sha
+from bench.types.benchmark import RunManifest
+from bench.types.comfy import ImageResult
 from tests.fixtures import pixel_png
 
 
@@ -50,7 +50,7 @@ class EvaluatorTest(unittest.TestCase):
 
     def test_ocr_normalizes_text_and_preserves_original_recognition(self) -> None:
         self.references.write_text("case_id,language,text\ncube,rus,ЗЕЛЁНАЯ ДОЛИНА\n", encoding="utf-8")
-        with patch("imagebench.evaluators.ocr.subprocess.run") as run:
+        with patch("bench.evaluators.ocr.subprocess.run") as run:
             run.side_effect = [
                 subprocess.CompletedProcess([], 0, "tesseract 5.3.4\n", ""),
                 subprocess.CompletedProcess([], 0, "зелёная\u3000долина\n", ""),
@@ -123,9 +123,9 @@ class EvaluatorTest(unittest.TestCase):
         checkpoint = self.directory / "HPS_v2_compressed.pt"
         checkpoint.write_bytes(b"fixture checkpoint")
         with (
-            patch("imagebench.evaluators.hps.HPS_CHECKPOINT_SHA256", sha(checkpoint.read_bytes())),
-            patch("imagebench.evaluators.hps.version", return_value="1.2.0"),
-            patch("imagebench.evaluators.hps.import_module") as import_module,
+            patch("bench.evaluators.hps.HPS_CHECKPOINT_SHA256", sha(checkpoint.read_bytes())),
+            patch("bench.evaluators.hps.version", return_value="1.2.0"),
+            patch("bench.evaluators.hps.import_module") as import_module,
         ):
             score = import_module.return_value.score
             score.side_effect = [[0.25, 0.5], [0.125, 0.25]]
@@ -150,7 +150,7 @@ class EvaluatorTest(unittest.TestCase):
     def test_hps_rejects_unrecognized_checkpoint_before_scoring(self) -> None:
         checkpoint = self.directory / "HPS_v2_compressed.pt"
         checkpoint.write_bytes(b"different checkpoint")
-        with patch("imagebench.evaluators.hps.import_module") as import_module:
+        with patch("bench.evaluators.hps.import_module") as import_module:
             with self.assertRaisesRegex(ValueError, "checkpoint SHA-256 differs"):
                 evaluate_hps(self.directory, checkpoint, self.scores)
             import_module.return_value.score.assert_not_called()

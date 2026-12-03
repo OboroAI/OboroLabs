@@ -5,9 +5,9 @@ from collections.abc import Iterable, Sequence
 from math import ceil, floor
 from statistics import mean, median
 
-from imagebench.constants.report import SECONDS_PER_MINUTE, TAIL_PERCENTILE
-from imagebench.types.benchmark import Phase, Record
-from imagebench.types.report import TimingRow
+from bench.constants.report import SECONDS_PER_MINUTE, TAIL_PERCENTILE
+from bench.types.benchmark import Phase, Record
+from bench.types.report import TimingRow
 
 __all__ = ["percentile", "summarize_timing"]
 

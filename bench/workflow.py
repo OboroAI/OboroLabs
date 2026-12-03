@@ -5,9 +5,9 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import cast
 
-from imagebench.constants.comfy import WORKFLOW_TOKENS
-from imagebench.types.benchmark import Job
-from imagebench.types.comfy import JSONValue, Workflow
+from bench.constants.comfy import WORKFLOW_TOKENS
+from bench.types.benchmark import Job
+from bench.types.comfy import JSONValue, Workflow
 
 __all__ = ["bind_workflow", "load_workflow", "substitute"]
 

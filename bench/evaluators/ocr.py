@@ -5,17 +5,17 @@ import subprocess
 import unicodedata
 from pathlib import Path
 
-from imagebench.constants.evaluators import (
+from bench.constants.evaluators import (
     OCR_ENGINE_MODE,
     OCR_PAGE_MODE,
     OCR_PROTOCOL,
     OCR_REFERENCE_FIELDS,
     OCR_TIMEOUT_S,
 )
-from imagebench.constants.report import SCORE_FIELDS
-from imagebench.evaluators.records import warm_records
-from imagebench.storage import atomic, csv_file, json_bytes, writer
-from imagebench.types.evaluators import OCRReference, ScoreRow
+from bench.constants.report import SCORE_FIELDS
+from bench.evaluators.records import warm_records
+from bench.storage import atomic, csv_file, json_bytes, writer
+from bench.types.evaluators import OCRReference, ScoreRow
 
 
 def _normalize(text: str) -> str:

@@ -6,16 +6,16 @@ from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-from imagebench.constants.evaluators import (
+from bench.constants.evaluators import (
     COMPBENCH_INDEX,
     COMPBENCH_INDEX_FIELDS,
     COMPBENCH_METRIC,
     COMPBENCH_REVISION,
 )
-from imagebench.constants.report import SCORE_FIELDS
-from imagebench.evaluators.records import warm_records
-from imagebench.storage import csv_file, read_json, writer
-from imagebench.types.evaluators import ScoreRow
+from bench.constants.report import SCORE_FIELDS
+from bench.evaluators.records import warm_records
+from bench.storage import csv_file, read_json, writer
+from bench.types.evaluators import ScoreRow
 
 
 def export_compbench(directory: Path, prompts_path: Path, bundle: Path) -> None:

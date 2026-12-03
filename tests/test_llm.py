@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from imagebench.llm import read_measurements, report
+from bench.llm import read_measurements, report
 
 
 def sample(case, wall):
@@ -43,7 +43,7 @@ class LlmTests(unittest.TestCase):
             path = Path(temp) / "samples.json"
             raw = [sample("single-v100", 0.2), sample("layer", 0.25), {"qualified": False}]
             path.write_text(json.dumps(raw))
-            command = [sys.executable, "-m", "imagebench"]
+            command = [sys.executable, "-m", "bench"]
             public = subprocess.check_output([*command, "llm-export", str(path)], text=True)
             self.assertNotIn("private-", public)
             path.write_text(public)
@@ -129,7 +129,7 @@ class LlmTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "sensitive-filename"
             result = subprocess.run(
-                [sys.executable, "-m", "imagebench", "llm-export", str(path)],
+                [sys.executable, "-m", "bench", "llm-export", str(path)],
                 capture_output=True,
                 text=True,
             )

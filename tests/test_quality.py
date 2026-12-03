@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from imagebench.constants.benchmark import COLD
-from imagebench.quality import load_scores, summarize
-from imagebench.types.report import CaseScore, ScoreGroup
+from bench.constants.benchmark import COLD
+from bench.quality import load_scores, summarize
+from bench.types.report import CaseScore, ScoreGroup
 from tests.fixtures import job_for, record_for
 
 

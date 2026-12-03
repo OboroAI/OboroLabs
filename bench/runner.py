@@ -4,12 +4,12 @@ from collections import defaultdict
 from collections.abc import Sequence
 from pathlib import Path
 
-from imagebench.comfy import Comfy
-from imagebench.constants.benchmark import COLD, WARM
-from imagebench.plan import make_jobs, primer_seed
-from imagebench.storage import json_bytes, load_record, prepare_run, save_record, sha, validate_png, writer
-from imagebench.types.benchmark import Job, Phase, Plan, RunManifest
-from imagebench.types.comfy import Workflow
+from bench.comfy import Comfy
+from bench.constants.benchmark import COLD, WARM
+from bench.plan import make_jobs, primer_seed
+from bench.storage import json_bytes, load_record, prepare_run, save_record, sha, validate_png, writer
+from bench.types.benchmark import Job, Phase, Plan, RunManifest
+from bench.types.comfy import Workflow
 
 __all__ = ["run"]
 

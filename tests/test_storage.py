@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from imagebench.constants.benchmark import COLD
-from imagebench.storage import load_record, save_record, sha, writer
-from imagebench.types.comfy import ImageResult
+from bench.constants.benchmark import COLD
+from bench.storage import load_record, save_record, sha, writer
+from bench.types.comfy import ImageResult
 from tests.fixtures import job_for, pixel_png
 
 

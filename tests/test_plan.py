@@ -6,9 +6,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
 
-from imagebench.constants.benchmark import COLD
-from imagebench.plan import load, make_jobs, primer_seed
-from imagebench.workflow import bind_workflow
+from bench.constants.benchmark import COLD
+from bench.plan import load, make_jobs, primer_seed
+from bench.workflow import bind_workflow
 
 
 class PlanTest(unittest.TestCase):

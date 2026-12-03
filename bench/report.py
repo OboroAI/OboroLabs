@@ -4,14 +4,14 @@ from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
 
-from imagebench.constants.benchmark import COLD, WARM
-from imagebench.constants.report import PAIR_FIELDS, QUALITY_FIELDS, RECORD_FIELDS, TIMING_FIELDS
-from imagebench.plan import make_jobs
-from imagebench.quality import load_scores, summarize
-from imagebench.storage import atomic, csv_file, load_manifest, load_record, writer
-from imagebench.timing import percentile, summarize_timing
-from imagebench.types.benchmark import Phase
-from imagebench.types.report import ScoreSummaryRow, TimingRow
+from bench.constants.benchmark import COLD, WARM
+from bench.constants.report import PAIR_FIELDS, QUALITY_FIELDS, RECORD_FIELDS, TIMING_FIELDS
+from bench.plan import make_jobs
+from bench.quality import load_scores, summarize
+from bench.storage import atomic, csv_file, load_manifest, load_record, writer
+from bench.timing import percentile, summarize_timing
+from bench.types.benchmark import Phase
+from bench.types.report import ScoreSummaryRow, TimingRow
 
 __all__ = ["csv_file", "percentile", "report"]
 

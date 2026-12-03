@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from imagebench.plan import make_jobs
-from imagebench.storage import load_manifest, load_record
-from imagebench.types.benchmark import Record
+from bench.plan import make_jobs
+from bench.storage import load_manifest, load_record
+from bench.types.benchmark import Record
 
 
 def warm_records(directory: Path) -> list[Record]:

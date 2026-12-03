@@ -50,7 +50,7 @@ class MusicBenchmarkTest(unittest.TestCase):
         self.weights.write_text(json.dumps(head | changes), encoding="utf-8")
 
     def command(self, axis="melody", weighted=False, error=None):
-        args = [sys.executable, "-m", "imagebench", "music-test", str(self.root), "--profile", "custom", "--axis", axis]
+        args = [sys.executable, "-m", "bench", "music-test", str(self.root), "--profile", "custom", "--axis", axis]
         if weighted:
             args += ["--weights", str(self.weights)]
         result = subprocess.run(args, cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, timeout=30)

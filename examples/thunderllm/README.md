@@ -1,6 +1,6 @@
 # ThunderLLM measurements
 
-[Русская версия](README.ru.md) · [Study notes](https://github.com/biscet/ML-Docs/blob/main/docs/runtime/thunderllm.md) · [Placement, bandwidth and Stage 2–3 analysis tools](../../tools/thunderllm/README.md)
+[Русская версия](README.ru.md) · [Study notes](https://github.com/biscet/LM-Docs/blob/main/docs/runtime/thunderllm.md) · [Placement, bandwidth and Stage 2–3 analysis tools](../../tools/thunderllm/README.md)
 
 These 77 tables preserve selected observations from the original Qwen3.8-27B-UD-Q6_K experiments on V100 and RTX 3060. They describe the historical builds. For example, DFlash2 reduced median request time by about 29% in the short paired study, but only four of eight pairs had identical outputs. In the first mixed-quant trial at 16,384 input tokens, median decode fell from 21.03 to 14.81 tokens/s. Later kernel timings measure a different outcome.
 

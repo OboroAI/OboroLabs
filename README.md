@@ -19,6 +19,16 @@ oborolabs --help
 
 For an offline language model report, run `oborolabs llm-report examples/runtime-measurements.json` from the checkout. For image generation, set up [ComfyUI and a checkpoint](docs/en/running.md#install-comfyui) and run the [smoke benchmark](docs/en/running.md#run-a-smoke-benchmark).
 
+## Oboro-CLAP-SBS
+
+[Benchmark results](examples/clap-sbs/README.md) cover 2,535 held-out clips. Mean accuracy across 12 criteria rose from **46.10%** for LAION CLAP to **60.91%** for Oboro's general profile and **66.14%** when the caller specified the criterion. Text Hit@5 rose from 7.23% to 14.77% overall, but fell from 5.93% to 1.19% on free-form descriptions.
+
+```bash
+oborolabs clap-report examples/clap-sbs/test-results.json
+```
+
+This offline report needs only the base installation. [Run the benchmark from audio](docs/en/music.md#clap-sbs) with `clap-test` and local models.
+
 ## Test music retrieval
 
 Install the NumPy extra and set `SBS` to the directory containing the SBS-Music-Training files. Run an encoder baseline, then test a distance head trained on the same bank in Model Improvement Lab.
@@ -34,7 +44,7 @@ Each test triplet names an anchor, a preferred clip and a distractor. The report
 
 `mert`, `mert-mixed`, `clap` and `music-clap` use the core bank. `muq --axis melody` uses the Meertens field recordings. `hybrid` combines CLAP and MERT ranks on the same candidate list and compares a supplied RRF head with equal weights. `custom` accepts a bank from your own encoder. The music command runs offline on saved vectors or ranks.
 
-[Training and runnable example](https://github.com/biscet/Model-Improvement-Lab#readme) · [Music input format and metrics](docs/en/music.md)
+[Training and runnable example](https://github.com/biscet/ImprovementLab/blob/main/docs/music-retrieval.en.md) · [Music input format and metrics](docs/en/music.md)
 
 ## Language model timings
 

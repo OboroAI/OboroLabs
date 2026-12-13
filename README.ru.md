@@ -19,9 +19,19 @@ oborolabs --help
 
 Для офлайн-отчёта по языковым моделям запустите `oborolabs llm-report examples/runtime-measurements.json` из каталога проекта. Для генерации изображений установите [ComfyUI и чекпойнт](docs/ru/running.md#установить-comfyui), затем выполните [первый прогон](docs/ru/running.md#запустить-пробный-бенчмарк) с готовой конфигурацией.
 
+## Oboro-CLAP-SBS
+
+В [бенчмарке на 2 535 отложенных записях](examples/clap-sbs/README.ru.md) средняя точность по 12 признакам составила **46,10%** у LAION CLAP, **60,91%** у общего профиля Oboro и **66,14%** при выборе профиля по заданному признаку. Hit@5 по всем текстовым запросам вырос с 7,23% до 14,77%, а по свободным описаниям снизился с 5,93% до 1,19%.
+
+```bash
+oborolabs clap-report examples/clap-sbs/test-results.json
+```
+
+Для отчёта достаточно базовой установки. Команда [`clap-test`](docs/ru/music.md#clap-sbs) заново проверяет локальные модели на аудиозаписях.
+
 ## Проверить поиск музыки
 
-Установите NumPy вместе с клиентом. Укажите в `SBS` каталог с файлами SBS-Music-Training. Первый вызов `music-test` оценивает исходные векторы энкодера. Вторая сравнивает его с весами, обученными в Model Improvement Lab на том же банке.
+Установите NumPy вместе с клиентом. Укажите в `SBS` каталог с файлами SBS-Music-Training. Первый вызов `music-test` оценивает исходные векторы энкодера. Второй сравнивает результат с весами, обученными в Model Improvement Lab на том же банке.
 
 ```bash
 python -m pip install '.[music]'
@@ -34,7 +44,7 @@ oborolabs music-test "$SBS" --profile mert --axis genre --weights genre.json
 
 Профили `mert`, `mert-mixed`, `clap` и `music-clap` работают с основным банком. Для `muq --axis melody` используются полевые записи Meertens. `hybrid` объединяет места в списках CLAP и MERT и сопоставляет обученные веса с равными. `custom` принимает векторы собственного энкодера. Весь тест работает локально по сохранённым векторам или рангам.
 
-[Обучение и воспроизводимый пример](https://github.com/biscet/Model-Improvement-Lab#readme) · [Входные данные и расчёт метрик](docs/ru/music.md)
+[Обучение и воспроизводимый пример](https://github.com/biscet/ImprovementLab/blob/main/docs/music-retrieval.ru.md) · [Входные данные и расчёт метрик](docs/ru/music.md)
 
 ## Измерения языковых моделей
 

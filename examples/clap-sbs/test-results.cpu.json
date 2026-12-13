@@ -1,0 +1,125 @@
+{
+  "split": "test",
+  "selection_split": "validation",
+  "test_used_for_selection": false,
+  "bundle": "bd5d8ce63474c2ab17e24b68ed25f7d1f3d9fad5658ef34866a1bfa9f4a93eb0",
+  "weights": {
+    "model.safetensors": "92bcd81d63d788014b24063f112ca1ddbdfc6c40b9d91f87896f3a5079901efb",
+    "profiles.safetensors": "eca61832ea784effdd46dadcfda67fd0cf33e4932e57405fd622ca5958bdaf41"
+  },
+  "steps": {
+    "general": 28392,
+    "drum_timbre": 8074,
+    "instrument": 1242
+  },
+  "clips": 2535,
+  "pairs": 2430,
+  "triplets": 3621,
+  "axis_counts": {
+    "drum_rhythm": 264,
+    "drum_timbre": 264,
+    "genre": 706,
+    "instrument": 699,
+    "kick_pattern": 54,
+    "kick_timbre": 128,
+    "melody": 513,
+    "overall": 22,
+    "perceived_tempo": 381,
+    "vocals": 465,
+    "mood_valence": 48,
+    "mood_arousal": 77
+  },
+  "window": "Single centered crop up to 10 seconds, 48 kHz mono with CLAP repeat padding",
+  "metric": "Hit@5 per distinct query and strict positive cosine margin per triplet",
+  "specialists": {
+    "drum_timbre": {
+      "comparisons": 264,
+      "correct": 259,
+      "accuracy": 0.9810606060606061
+    },
+    "instrument": {
+      "comparisons": 699,
+      "correct": 561,
+      "accuracy": 0.8025751072961373
+    }
+  },
+  "base": {
+    "queries": 1659,
+    "hits": 120,
+    "text_hit_at_5": 0.07233273056057866,
+    "gallery": 2225,
+    "groups": {
+      "free_form": {
+        "queries": 506,
+        "hits": 30,
+        "text_hit_at_5": 0.05928853754940711
+      },
+      "new_text": {
+        "queries": 1421,
+        "hits": 89,
+        "text_hit_at_5": 0.06263194933145672
+      },
+      "repeated_text": {
+        "queries": 238,
+        "hits": 31,
+        "text_hit_at_5": 0.13025210084033614
+      }
+    },
+    "axes": {
+      "drum_rhythm": 0.3787878787878788,
+      "drum_timbre": 0.6212121212121212,
+      "genre": 0.546742209631728,
+      "instrument": 0.6752503576537912,
+      "kick_pattern": 0.07407407407407407,
+      "kick_timbre": 0.03125,
+      "melody": 0.18323586744639375,
+      "overall": 0.8181818181818182,
+      "perceived_tempo": 0.4461942257217848,
+      "vocals": 0.524731182795699,
+      "mood_valence": 0.5833333333333334,
+      "mood_arousal": 0.6493506493506493
+    },
+    "triplet_macro": 0.4610286431824393,
+    "score": 0.266680686871509
+  },
+  "general": {
+    "queries": 1659,
+    "hits": 245,
+    "text_hit_at_5": 0.14767932489451477,
+    "gallery": 2225,
+    "groups": {
+      "free_form": {
+        "queries": 506,
+        "hits": 6,
+        "text_hit_at_5": 0.011857707509881422
+      },
+      "new_text": {
+        "queries": 1421,
+        "hits": 181,
+        "text_hit_at_5": 0.12737508796622096
+      },
+      "repeated_text": {
+        "queries": 238,
+        "hits": 64,
+        "text_hit_at_5": 0.2689075630252101
+      }
+    },
+    "axes": {
+      "drum_rhythm": 0.48484848484848486,
+      "drum_timbre": 0.5151515151515151,
+      "genre": 0.6968838526912181,
+      "instrument": 0.6409155937052933,
+      "kick_pattern": 0.09259259259259259,
+      "kick_timbre": 0.921875,
+      "melody": 0.52046783625731,
+      "overall": 0.9090909090909091,
+      "perceived_tempo": 0.7007874015748031,
+      "vocals": 0.6559139784946236,
+      "mood_valence": 0.5208333333333334,
+      "mood_arousal": 0.6493506493506493
+    },
+    "triplet_macro": 0.609059262257561,
+    "score": 0.3783692935760379
+  },
+  "explicit_profile_macro": 0.661356645965889
+}

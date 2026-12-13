@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from bench.constants.benchmark import COLD, WARM
@@ -63,6 +64,15 @@ def _build_parser() -> argparse.ArgumentParser:
                             ("llm-export", "Normalize qualified measurements for sharing.")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("samples", type=Path, help="Local Stage 3 sample array or portable measurement bundle.")
+    clap_report = commands.add_parser("clap-report", help="Compare CLAP-SBS test measurements offline.")
+    clap_report.add_argument("measurements", type=Path, help="Local held-out test-results.json.")
+    clap = commands.add_parser("clap-test", help="Replay CLAP-SBS on held-out SBS audio and text.")
+    clap.add_argument("dataset", type=Path, help="Local SBS-Music-Training directory.")
+    clap.add_argument("--base", required=True, type=Path, help="Local LAION CLAP HTSAT unfused directory.")
+    clap.add_argument("--model", required=True, type=Path, help="Local Oboro-CLAP-SBS Transformers bundle.")
+    clap.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    clap.add_argument("--progress", action="store_true", help="Write progress to stderr, keeping stdout as JSON.")
+    clap.add_argument("--batch-size", type=int, default=24, help="Audio clips per batch (default 24).")
     music = commands.add_parser("music-test", help="Test a music retrieval profile on held-out SBS comparisons.")
     music.add_argument("dataset", type=Path, help="SBS-Music-Training dataset directory.")
     music.add_argument("--profile", required=True, choices=("mert", "mert-mixed", "clap", "music-clap", "muq", "hybrid", "custom"))
@@ -113,6 +123,20 @@ def main() -> None:
             bundle = llm.read_measurements(json.loads(args.samples.read_text(encoding="utf-8")))
             result = llm.report(bundle) if args.command == "llm-report" else bundle
             print(json.dumps(result, indent=2, allow_nan=False))
+        elif args.command == "clap-report":
+            from bench.clap_report import clap_report
+            print(json.dumps(clap_report(args.measurements), indent=2, allow_nan=False))
+        elif args.command == "clap-test":
+            try:
+                from bench.clap_inference import evaluate
+            except ImportError:
+                parser.exit(1, "clap-test needs the CLAP extra. Install with: pip install '.[clap]'\n")
+            def progress(message):
+                if args.progress:
+                    print(message, file=sys.stderr, flush=True)
+
+            result = evaluate(args.dataset, args.base, args.model, args.device, args.batch_size, progress)
+            print(json.dumps(result, indent=2, allow_nan=False))
         elif args.command == "music-test":
             try:
                 from bench.music import evaluate
@@ -126,6 +150,10 @@ def main() -> None:
         else:
             import_compbench(args.bundle, args.output)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, OverflowError) as exc:
+        if args.command == "clap-test" and isinstance(exc, OSError):
+            parser.exit(1, "bench: cannot read local CLAP-SBS inputs. Check the dataset and model directories.\n")
+        if args.command == "clap-report":
+            parser.exit(1, "bench: unreadable or invalid CLAP-SBS test measurements\n")
         if args.command in ("llm-report", "llm-export"):
             parser.exit(1, "bench: unreadable or invalid language model measurements\n")
         parser.exit(1, f"bench: {exc}\n")

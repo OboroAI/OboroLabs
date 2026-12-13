@@ -11,3 +11,17 @@ out/
 /*.egg-info/
 
 .DS_Store
+
+# Local music data and model checkpoints
+/datasets/
+/models/
+*.jsonl
+*.flac
+*.opus
+*.wav
+*.mp3
+*.npy
+*.npz
+*.safetensors
+*.gguf
+pytorch_model*.bin

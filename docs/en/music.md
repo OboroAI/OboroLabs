@@ -1,5 +1,35 @@
 # Test a music retrieval profile
 
+## CLAP-SBS
+
+Run `oborolabs clap-report examples/clap-sbs/test-results.json` in the repository root to reproduce the [published comparison](../../examples/clap-sbs/README.md) with the standard library. The command accepts the aggregate `test-results.json` from [Improvement Lab](https://github.com/biscet/ImprovementLab/blob/main/docs/clap-sbs.md) or `clap-test`. It checks the split declarations, denominators, profile assignments and scores. It cannot verify training history from aggregate counts.
+
+### Replay from recordings
+
+Use a separate Python 3.12 environment. Set the following variables to **local directories** containing the linked revisions. Materialize the files locally, including large files tracked by Git LFS. Keep the datasets and weights outside the checkout. Use a standalone copy of the audio, for example with `hf download --local-dir`. The loader rejects cache symlinks pointing outside the dataset directory.
+
+| Variable | Required files |
+| --- | --- |
+| [`SBS`](https://huggingface.co/datasets/oboro-ai/SBS-Music-Training/tree/faa55a18bb9a6e6ec786325f43500bb2758563cc) | `library.jsonl`, `profiles/{clap.json,text_pairs.jsonl,audio_triplets.jsonl}` and the test audio at its original relative paths |
+| [`BASE`](https://huggingface.co/laion/clap-htsat-unfused/tree/8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a) | LAION CLAP HTSAT unfused with `pytorch_model.bin`, configuration and tokenizer |
+| [`OBORO`](https://huggingface.co/oboro-ai/Oboro-CLAP-SBS/tree/cef66b92182463924537329010e2ebef607dd933) | Transformers bundle with both safetensors files, `profiles.json`, `sha256.json`, configuration, preprocessor and tokenizer |
+
+```bash
+python -m pip install '.[clap]'
+oborolabs clap-test "$SBS" --base "$BASE" --model "$OBORO" --device cuda --batch-size 24 --progress > ../clap-test.json
+oborolabs clap-report ../clap-test.json
+```
+
+Choose a fresh output filename. The optional `--progress` flag prints profile names and recording counts to stderr, keeping the JSON separate. For CPU, omit `--device cuda`. The default audio batch size is 24. Reduce it to limit peak memory. For CUDA, install a compatible PyTorch 2.8 build. The CUDA run enables TF32 where available. Hardware and batch size can affect close rankings.
+
+`clap-test` checks the pinned manifests, model files and each test recording by SHA-256. It reads no saved measurements or training caches. The models share the same 48 kHz mono center crops, with CLAP repeat padding and float16 log-mel features held in memory. Inference uses float32 inputs. The command prints only aggregate measurements, checkpoint steps and digests. Both CLAP commands work offline.
+
+- **Audio** uses a strict positive cosine margin on every test triplet. Ties score zero. Both orientations of an `overall` judgment count separately. The macro average weights each criterion equally. Routing replaces only `drum_timbre` and `instrument` with their preselected profiles.
+- **Text** counts each distinct trimmed query once. A hit means that at least one labeled recording appears in the first five results from the full captioned test gallery. All 506 free-form descriptions belong to the new-query group in this revision.
+- **Report** rates are fractions. Fields ending in `_change_pp` give percentage-point changes from LAION. The composite `score` is the mean of text Hit@5 and audio macro accuracy for each full model. Specialists have no text score.
+
+## Saved embeddings and rankings
+
 `music-test` reads audio embeddings or saved candidate ranks. A test records whether a query is closer to its labeled positive than to the distractor for the chosen feature. The denominator is the number of held-out decisions for that feature.
 
 ## Run with your own encoder
@@ -26,7 +56,7 @@ python coach.py music train --dataset music-example --profile custom --axis melo
 oborolabs music-test music-example --profile custom --axis melody --weights melody.json
 ```
 
-[Model Improvement Lab](https://github.com/biscet/Model-Improvement-Lab)
+[Model Improvement Lab](https://github.com/biscet/ImprovementLab/blob/main/docs/music-retrieval.en.md)
 
 ## Use the SBS profiles
 

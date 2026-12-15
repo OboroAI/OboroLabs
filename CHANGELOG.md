@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 · 2026-12-15
+
+- Compare Oboro Aria 1.1 Full and Lite with `aria-report`. Check the 12 attribute counts, the two macro accuracies and the retrieval summaries in a local result bundle.
+- Replay a complete SBS Music Benchmark submission with `sbs-score`. The client checks the four frozen table hashes and processes full rankings or compact ranks and top-five lists using the Python standard library.
+- Include aggregate Aria results, a comparison with Aria 1.0 and English and Russian instructions. The example contains no audio, model files or per-query predictions.
+
 ## 1.0.0 · 2026-12-15
 
 - Compare MuQ-MuLan and a frozen text adapter on the same caption bank. `muq-test` reports Hit@1, Hit@5, Hit@10, mean reciprocal rank and paired rank changes.

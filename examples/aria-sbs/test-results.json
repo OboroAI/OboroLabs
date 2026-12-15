@@ -1,0 +1,332 @@
+{
+  "run": {
+    "date": "2026-12-15",
+    "dataset": "oboro-ai/SBS-Music-Benchmark",
+    "dataset_revision": "08c58369b26fece27d3b93fbb3876086d47db051",
+    "split": "test",
+    "model": "oboro-ai/Oboro-Aria-1.1",
+    "scope": "Regression measurement. This split was used during development.",
+    "editions": {
+      "full": {
+        "sha256": "2c3a08020616760276678dae39682915b2ca3e2c6760e5890b20c3450277da15"
+      },
+      "lite": {
+        "sha256": "4f25d25f9d1f5d6e3867a0aa31bc3f609c1c8470b527f52201be53ad63229d81"
+      }
+    }
+  },
+  "results": {
+    "Full": {
+      "triplets": {
+        "global": {
+          "comparisons": 3594,
+          "correct": 2272,
+          "macro_accuracy": 0.5784866222302782,
+          "per_axis": {
+            "drum_rhythm": {
+              "correct": 125,
+              "total": 264,
+              "accuracy": 0.4734848484848485
+            },
+            "drum_timbre": {
+              "correct": 139,
+              "total": 264,
+              "accuracy": 0.5265151515151515
+            },
+            "genre": {
+              "correct": 475,
+              "total": 706,
+              "accuracy": 0.6728045325779037
+            },
+            "instrument": {
+              "correct": 467,
+              "total": 699,
+              "accuracy": 0.6680972818311874
+            },
+            "kick_pattern": {
+              "correct": 4,
+              "total": 54,
+              "accuracy": 0.07407407407407407
+            },
+            "kick_timbre": {
+              "correct": 74,
+              "total": 128,
+              "accuracy": 0.578125
+            },
+            "melody": {
+              "correct": 331,
+              "total": 513,
+              "accuracy": 0.645224171539961
+            },
+            "mood_arousal": {
+              "correct": 40,
+              "total": 63,
+              "accuracy": 0.6349206349206349
+            },
+            "mood_valence": {
+              "correct": 20,
+              "total": 35,
+              "accuracy": 0.5714285714285714
+            },
+            "overall": {
+              "correct": 16,
+              "total": 22,
+              "accuracy": 0.7272727272727273
+            },
+            "perceived_tempo": {
+              "correct": 254,
+              "total": 381,
+              "accuracy": 0.6666666666666666
+            },
+            "vocals": {
+              "correct": 327,
+              "total": 465,
+              "accuracy": 0.7032258064516129
+            }
+          }
+        },
+        "specialist": {
+          "comparisons": 3594,
+          "correct": 2757,
+          "macro_accuracy": 0.7488857058604522,
+          "per_axis": {
+            "drum_rhythm": {
+              "correct": 235,
+              "total": 264,
+              "accuracy": 0.8901515151515151
+            },
+            "drum_timbre": {
+              "correct": 253,
+              "total": 264,
+              "accuracy": 0.9583333333333334
+            },
+            "genre": {
+              "correct": 488,
+              "total": 706,
+              "accuracy": 0.6912181303116147
+            },
+            "instrument": {
+              "correct": 553,
+              "total": 699,
+              "accuracy": 0.7911301859799714
+            },
+            "kick_pattern": {
+              "correct": 20,
+              "total": 54,
+              "accuracy": 0.37037037037037035
+            },
+            "kick_timbre": {
+              "correct": 80,
+              "total": 128,
+              "accuracy": 0.625
+            },
+            "melody": {
+              "correct": 350,
+              "total": 513,
+              "accuracy": 0.682261208576998
+            },
+            "mood_arousal": {
+              "correct": 52,
+              "total": 63,
+              "accuracy": 0.8253968253968254
+            },
+            "mood_valence": {
+              "correct": 22,
+              "total": 35,
+              "accuracy": 0.6285714285714286
+            },
+            "overall": {
+              "correct": 20,
+              "total": 22,
+              "accuracy": 0.9090909090909091
+            },
+            "perceived_tempo": {
+              "correct": 304,
+              "total": 381,
+              "accuracy": 0.7979002624671916
+            },
+            "vocals": {
+              "correct": 380,
+              "total": 465,
+              "accuracy": 0.8172043010752689
+            }
+          }
+        }
+      },
+      "captions": {
+        "queries": 345,
+        "gallery": 2095,
+        "hits_at_1": 16,
+        "hits_at_5": 55,
+        "hits_at_10": 78,
+        "mrr": 0.10785078122776705,
+        "median_rank": 42
+      },
+      "tags": {
+        "queries": 1151,
+        "gallery": 2413,
+        "hits_at_1": 102,
+        "hits_at_5": 282,
+        "hits_at_10": 403,
+        "mrr": 0.17511846414838791,
+        "median_rank": 22
+      }
+    },
+    "Lite": {
+      "triplets": {
+        "global": {
+          "comparisons": 3594,
+          "correct": 2272,
+          "macro_accuracy": 0.5784866222302782,
+          "per_axis": {
+            "drum_rhythm": {
+              "correct": 125,
+              "total": 264,
+              "accuracy": 0.4734848484848485
+            },
+            "drum_timbre": {
+              "correct": 139,
+              "total": 264,
+              "accuracy": 0.5265151515151515
+            },
+            "genre": {
+              "correct": 475,
+              "total": 706,
+              "accuracy": 0.6728045325779037
+            },
+            "instrument": {
+              "correct": 467,
+              "total": 699,
+              "accuracy": 0.6680972818311874
+            },
+            "kick_pattern": {
+              "correct": 4,
+              "total": 54,
+              "accuracy": 0.07407407407407407
+            },
+            "kick_timbre": {
+              "correct": 74,
+              "total": 128,
+              "accuracy": 0.578125
+            },
+            "melody": {
+              "correct": 331,
+              "total": 513,
+              "accuracy": 0.645224171539961
+            },
+            "mood_arousal": {
+              "correct": 40,
+              "total": 63,
+              "accuracy": 0.6349206349206349
+            },
+            "mood_valence": {
+              "correct": 20,
+              "total": 35,
+              "accuracy": 0.5714285714285714
+            },
+            "overall": {
+              "correct": 16,
+              "total": 22,
+              "accuracy": 0.7272727272727273
+            },
+            "perceived_tempo": {
+              "correct": 254,
+              "total": 381,
+              "accuracy": 0.6666666666666666
+            },
+            "vocals": {
+              "correct": 327,
+              "total": 465,
+              "accuracy": 0.7032258064516129
+            }
+          }
+        },
+        "specialist": {
+          "comparisons": 3594,
+          "correct": 2757,
+          "macro_accuracy": 0.7488857058604522,
+          "per_axis": {
+            "drum_rhythm": {
+              "correct": 235,
+              "total": 264,
+              "accuracy": 0.8901515151515151
+            },
+            "drum_timbre": {
+              "correct": 253,
+              "total": 264,
+              "accuracy": 0.9583333333333334
+            },
+            "genre": {
+              "correct": 488,
+              "total": 706,
+              "accuracy": 0.6912181303116147
+            },
+            "instrument": {
+              "correct": 553,
+              "total": 699,
+              "accuracy": 0.7911301859799714
+            },
+            "kick_pattern": {
+              "correct": 20,
+              "total": 54,
+              "accuracy": 0.37037037037037035
+            },
+            "kick_timbre": {
+              "correct": 80,
+              "total": 128,
+              "accuracy": 0.625
+            },
+            "melody": {
+              "correct": 350,
+              "total": 513,
+              "accuracy": 0.682261208576998
+            },
+            "mood_arousal": {
+              "correct": 52,
+              "total": 63,
+              "accuracy": 0.8253968253968254
+            },
+            "mood_valence": {
+              "correct": 22,
+              "total": 35,
+              "accuracy": 0.6285714285714286
+            },
+            "overall": {
+              "correct": 20,
+              "total": 22,
+              "accuracy": 0.9090909090909091
+            },
+            "perceived_tempo": {
+              "correct": 304,
+              "total": 381,
+              "accuracy": 0.7979002624671916
+            },
+            "vocals": {
+              "correct": 380,
+              "total": 465,
+              "accuracy": 0.8172043010752689
+            }
+          }
+        }
+      },
+      "captions": {
+        "queries": 345,
+        "gallery": 2095,
+        "hits_at_1": 15,
+        "hits_at_5": 53,
+        "hits_at_10": 79,
+        "mrr": 0.10781070876253646,
+        "median_rank": 41
+      },
+      "tags": {
+        "queries": 1151,
+        "gallery": 2413,
+        "hits_at_1": 102,
+        "hits_at_5": 282,
+        "hits_at_10": 403,
+        "mrr": 0.17511846414838791,
+        "median_rank": 22
+      }
+    }
+  }
+}

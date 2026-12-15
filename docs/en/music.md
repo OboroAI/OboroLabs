@@ -1,5 +1,33 @@
 # Test a music retrieval profile
 
+## SBS Music Benchmark
+
+For the bundled [Aria 1.1 example](../../examples/aria-sbs/README.md), run `oborolabs aria-report examples/aria-sbs/test-results.json` in the checkout. The command accepts the native Aria 1.1 `test-results.json` or the smaller example. It checks the dataset revision, split, 12 denominators, per-attribute accuracies, macro scores, gallery sizes, hit counts and consistency of median rank and MRR. Each `full_minus_lite` value uses its metric's own units. Aggregate counts alone cannot recover individual rankings or verify how a model was trained.
+
+### Score saved predictions
+
+Use the four files under `jsonl/` from [SBS Music Benchmark](https://huggingface.co/datasets/oboro-ai/SBS-Music-Benchmark/tree/08c58369b26fece27d3b93fbb3876086d47db051). The CLI checks their SHA-256 digests. The SBS-Music-Training profiles used by `music-test` have different task definitions. Keep recordings, predictions and checkpoints outside the repository.
+
+```bash
+oborolabs sbs-score ../SBS-Music-Benchmark ../predictions
+```
+
+Both commands work offline with base Python 3.11+. For a complete replay, provide all three [prediction files](https://huggingface.co/datasets/oboro-ai/SBS-Music-Benchmark/blob/08c58369b26fece27d3b93fbb3876086d47db051/PROTOCOL.md#prediction-files) for one edition. Each line must have one unique benchmark `id`. Row order is arbitrary.
+
+| File | Required predictions |
+| --- | --- |
+| `triplets.jsonl` | All 3,594 triplets with `global` and `specialist`. Each holds two finite similarities in positive, negative order. A tie counts as a miss. |
+| `captions.jsonl` | 345 captions ranked against the 2,095 recordings with `in_caption_gallery`. |
+| `tags.jsonl` | 1,151 tag queries ranked against all 2,413 recordings. The first valid target counts. |
+
+A retrieval row can supply `ranked_ids` with each candidate exactly once, or `rank` and `top5`. For compact rows the scorer checks the top five, then trusts later ranks. Full rankings allow an independent check of every rank. The JSON output contains aggregate scores only.
+
+For fresh predictions, use [Aria 1.1](https://huggingface.co/oboro-ai/Oboro-Aria-1.1) in a separate Python 3.12 environment with its requirements, PyArrow and the complete benchmark including audio. From the model directory run the following command. Use `lite/model.safetensors` and a separate output directory for Lite.
+
+```bash
+python tools/predict_sbs.py --root ../SBS-Music-Benchmark --weights model.safetensors --out ../predictions --full-rankings
+```
+
 ## CLAP-SBS
 
 Run `oborolabs clap-report examples/clap-sbs/test-results.json` in the repository root to reproduce the [published comparison](../../examples/clap-sbs/README.md) with the standard library. The command accepts the aggregate `test-results.json` from [Improvement Lab](https://github.com/biscet/ImprovementLab/blob/main/docs/clap-sbs.md) or `clap-test`. It checks the split declarations, denominators, profile assignments and scores. It cannot verify training history from aggregate counts.

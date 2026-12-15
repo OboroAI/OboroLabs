@@ -6,15 +6,13 @@
 
 OboroLabs tests music retrieval, image generation and language model inference. It measures whether an audio encoder or a CLAP/MERT ranker picks the labeled match for a musical feature. It also compares ComfyUI profiles on fixed prompts and seeds, and reports prefill, decode and wall time for matched language model workloads.
 
-## What's new in [v1.0.0](https://github.com/OboroAI/OboroLabs/releases/tag/v1.0.0)
+## What's new in [v1.1.0](https://github.com/OboroAI/OboroLabs/releases/tag/v1.1.0)
 
 | Task | What changed |
 | --- | --- |
-| [MuQ caption search](docs/en/music.md#muq-caption-retrieval) | Compare a text adapter with the original encoder on the same recordings. See how many queries improved, regressed or stayed at the same rank. |
-| [Top-five reranking](docs/en/music.md#optional-local-reranking) | Use training tags to reorder the first five results. The report keeps all three sets of scores side by side. |
-| [Music similarity](docs/en/music.md) | Test saved embeddings, learned heads and CLAP/MERT fusion. Replay the CLAP-SBS comparison offline. |
-| [Language model timings](examples/thunderllm/README.md) | Compare matching workloads and inspect which measurements were excluded. |
-| [CLI and package](CHANGELOG.md) | Run `oborolabs --version` to check the installation. Existing `imagebench` scripts still work. |
+| [Oboro Aria 1.1](examples/aria-sbs/README.md) | Compare Full and Lite from a local results file with `aria-report`. The example also shows the change from Aria 1.0. |
+| [SBS Music Benchmark](docs/en/music.md#sbs-music-benchmark) | Run `sbs-score` on saved predictions. Check table hashes and reproduce both audio scores, caption retrieval and tag retrieval offline. |
+| [Earlier releases](CHANGELOG.md) | See MuQ, CLAP, MERT and language model benchmarks from v1.0.0. |
 
 ## Quick start
 
@@ -28,6 +26,16 @@ oborolabs --help
 ```
 
 For an offline language model report, run `oborolabs llm-report examples/runtime-measurements.json` from the checkout. For image generation, set up [ComfyUI and a checkpoint](docs/en/running.md#install-comfyui) and run the [smoke benchmark](docs/en/running.md#run-a-smoke-benchmark).
+
+## Oboro Aria 1.1
+
+On [SBS Music Benchmark](examples/aria-sbs/README.md), specialist accuracy averaged **74.89%** across 12 attributes for both editions. Full retrieved a correct result in the first five for **55 of 345** English captions, Lite for **53**. Both editions returned a relevant track in the top five for **282 of 1,151** tag queries. The team used this split during development.
+
+```bash
+oborolabs aria-report examples/aria-sbs/test-results.json
+```
+
+The example runs offline with the base installation. [Score individual predictions](docs/en/music.md#sbs-music-benchmark) to check a fresh run against the benchmark tables.
 
 ## Oboro-CLAP-SBS
 

@@ -79,6 +79,11 @@ def _build_parser() -> argparse.ArgumentParser:
                             ("llm-export", "Normalize qualified measurements for sharing.")):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("samples", type=Path, help="Local Stage 3 sample array or portable measurement bundle.")
+    aria = commands.add_parser("aria-report", help="Compare Aria 1.1 Full and Lite on SBS Music Benchmark.")
+    aria.add_argument("measurements", type=Path, help="Local Aria 1.1 test-results.json.")
+    sbs = commands.add_parser("sbs-score", help="Replay all four SBS Music Benchmark tasks offline.")
+    sbs.add_argument("dataset", type=Path, help="Local SBS-Music-Benchmark directory with jsonl/ tables.")
+    sbs.add_argument("predictions", type=Path, help="Directory with triplet, caption and tag predictions.")
     clap_report = commands.add_parser("clap-report", help="Compare CLAP-SBS test measurements offline.")
     clap_report.add_argument("measurements", type=Path, help="Local held-out test-results.json.")
     clap = commands.add_parser("clap-test", help="Replay CLAP-SBS on held-out SBS audio and text.")
@@ -143,6 +148,12 @@ def main() -> None:
             bundle = llm.read_measurements(json.loads(args.samples.read_text(encoding="utf-8")))
             result = llm.report(bundle) if args.command == "llm-report" else bundle
             print(json.dumps(result, indent=2, allow_nan=False))
+        elif args.command == "aria-report":
+            from bench.aria_report import aria_report
+            print(json.dumps(aria_report(args.measurements), indent=2, allow_nan=False))
+        elif args.command == "sbs-score":
+            from bench.sbs import score
+            print(json.dumps(score(args.dataset, args.predictions), indent=2, allow_nan=False))
         elif args.command == "clap-report":
             from bench.clap_report import clap_report
             print(json.dumps(clap_report(args.measurements), indent=2, allow_nan=False))
@@ -175,6 +186,10 @@ def main() -> None:
         else:
             import_compbench(args.bundle, args.output)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, OverflowError) as exc:
+        if args.command == "aria-report":
+            parser.exit(1, "bench: unreadable or invalid Aria 1.1 test measurements\n")
+        if args.command == "sbs-score":
+            parser.exit(1, "bench: check SBS benchmark table hashes and all three prediction files\n")
         if args.command == "clap-test" and isinstance(exc, OSError):
             parser.exit(1, "bench: cannot read local CLAP-SBS inputs. Check the dataset and model directories.\n")
         if args.command == "muq-test" and isinstance(exc, OSError):

@@ -28,6 +28,40 @@ Choose a fresh output filename. The optional `--progress` flag prints profile na
 - **Text** counts each distinct trimmed query once. A hit means that at least one labeled recording appears in the first five results from the full captioned test gallery. All 506 free-form descriptions belong to the new-query group in this revision.
 - **Report** rates are fractions. Fields ending in `_change_pp` give percentage-point changes from LAION. The composite `score` is the mean of text Hit@5 and audio macro accuracy for each full model. Specialists have no text score.
 
+## MuQ caption retrieval
+
+Use the held-out caption bank exported for [Model Improvement Lab](https://github.com/biscet/ImprovementLab) and the adapter selected on validation. Both commands run offline with NumPy. They reuse frozen vectors and need no audio, GPU or model download.
+
+```bash
+python -m pip install '.[music]'
+oborolabs muq-test test.npz
+oborolabs muq-test test.npz --adapter best.npz
+```
+
+Both NPZ files carry scalar strings `model=OpenMuQ/MuQ-MuLan-large`, `revision=2e01c796b71dca71b45251384c04cd7b237c9020` and `protocol=sbs-caption-v1`. Save strings as NumPy Unicode and matrices as float32. Pickled arrays are disabled.
+
+| File | Additional fields |
+| --- | --- |
+| `test.npz` | `split=test`, `audio[N,512]`, `text[Q,512]`, unique `audio_ids[N]` and one matching `target_ids[Q]` entry per caption. Several captions can point to the same song. |
+| `best.npz` | `kind=muq-text-residual-v1`, `down[512,r]`, `up[r,512]`, integer `step` (zero allowed) and the training and validation bank digests `train_sha256`, `validation_sha256`. |
+
+The test L2-normalizes each embedding. For the adapter it replaces only the text vector `t` with `normalize(t + (t @ down) @ up)`. It ranks the entire gallery by descending cosine, keeping bank order on ties. The JSON reports hit counts and fractions at 1, 5 and 10, mean reciprocal rank (MRR) and SHA-256 digests. With an adapter, `change_pp` gives hit-rate changes in percentage points, `mrr_change` gives the MRR difference and the paired counts track changes in target rank.
+
+Compare runs on the same bank. The [SBS adaptation split](https://huggingface.co/datasets/oboro-ai/SBS-Music-Training/blob/faa55a18bb9a6e6ec786325f43500bb2758563cc/profiles/caption_adaptation/validation.json) reserves 345 of 506 captions for testing. The others serve training or validation. The command checks declared metadata and rejects identical bank hashes. Verifying artist separation and the source embeddings requires the original export records.
+
+### Optional local reranking
+
+To rerank the first five adapted results, export the covariance once from the original training bank. Use a fresh output path and the same adapter for both commands.
+
+```bash
+python -m bench.muq_rerank train.npz --adapter best.npz --output tags.npz
+oborolabs muq-test test.npz --adapter best.npz --tag-covariance tags.npz
+```
+
+The exporter reads `auxiliary_text` from the training split. It saves the population covariance of normalized training tag embeddings as a 512 × 512 float64 matrix. The NPZ also carries the model, revision, protocol, `kind=muq-tag-covariance-v1` and SHA-256 digests of the training bank, adapter and matrix. The evaluator checks the digests, symmetry and positive semidefiniteness. No tag text or identifiers are needed.
+
+With the flag, `reranked` contains separate metrics and `tag_covariance_sha256` identifies the statistics file. The original `baseline` and `adapted` metrics stay unchanged. For each of the top five tracks, the scorer adds half the difference between average audio similarity to the gallery and to its ten nearest neighbors, plus a quarter of the average query similarity of its three nearest neighbors. It subtracts the standard deviation of that track's similarity to training tags. The track itself is excluded from its neighborhood. Only the order within the first five can change, so Hit@5 and Hit@10 stay fixed.
+
 ## Saved embeddings and rankings
 
 `music-test` reads audio embeddings or saved candidate ranks. A test records whether a query is closer to its labeled positive than to the distractor for the chosen feature. The denominator is the number of held-out decisions for that feature.

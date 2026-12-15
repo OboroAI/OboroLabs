@@ -6,6 +6,16 @@
 
 OboroLabs tests music retrieval, image generation and language model inference. It measures whether an audio encoder or a CLAP/MERT ranker picks the labeled match for a musical feature. It also compares ComfyUI profiles on fixed prompts and seeds, and reports prefill, decode and wall time for matched language model workloads.
 
+## What's new in [v1.0.0](https://github.com/OboroAI/OboroLabs/releases/tag/v1.0.0)
+
+| Task | What changed |
+| --- | --- |
+| [MuQ caption search](docs/en/music.md#muq-caption-retrieval) | Compare a text adapter with the original encoder on the same recordings. See how many queries improved, regressed or stayed at the same rank. |
+| [Top-five reranking](docs/en/music.md#optional-local-reranking) | Use training tags to reorder the first five results. The report keeps all three sets of scores side by side. |
+| [Music similarity](docs/en/music.md) | Test saved embeddings, learned heads and CLAP/MERT fusion. Replay the CLAP-SBS comparison offline. |
+| [Language model timings](examples/thunderllm/README.md) | Compare matching workloads and inspect which measurements were excluded. |
+| [CLI and package](CHANGELOG.md) | Run `oborolabs --version` to check the installation. Existing `imagebench` scripts still work. |
+
 ## Quick start
 
 Install the client from the project directory with Python 3.11 or newer on Linux or macOS.
@@ -30,6 +40,8 @@ oborolabs clap-report examples/clap-sbs/test-results.json
 This offline report needs only the base installation. [Run the benchmark from audio](docs/en/music.md#clap-sbs) with `clap-test` and local models.
 
 ## Test music retrieval
+
+For free-form descriptions, [compare MuQ with a text adapter](docs/en/music.md#muq-caption-retrieval) using `oborolabs muq-test test.npz --adapter best.npz`. This offline test uses the music extra and cached embeddings from Model Improvement Lab.
 
 Install the NumPy extra and set `SBS` to the directory containing the SBS-Music-Training files. Run an encoder baseline, then test a distance head trained on the same bank in Model Improvement Lab.
 

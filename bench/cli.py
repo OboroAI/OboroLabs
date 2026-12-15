@@ -18,8 +18,23 @@ from bench.runner import run
 __all__ = ["main"]
 
 
+def _version() -> str:
+    """Resolve the checkout version even when an older wheel is installed."""
+    import tomllib
+    from importlib.metadata import version
+
+    project = Path(__file__).resolve().parents[1] / "pyproject.toml"
+    if project.is_file():
+        with project.open("rb") as stream:
+            metadata = tomllib.load(stream).get("project", {})
+        if metadata.get("name") == "OboroLabs":
+            return metadata["version"]
+    return version("OboroLabs")
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="OboroLabs model benchmarks.")
+    parser.add_argument("--version", action="version", version=f"OboroLabs {_version()}")
     commands = parser.add_subparsers(dest="command", required=True)
 
     plan_parser = commands.add_parser("plan", help="Validate a config and list warm job IDs.")
@@ -73,6 +88,11 @@ def _build_parser() -> argparse.ArgumentParser:
     clap.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     clap.add_argument("--progress", action="store_true", help="Write progress to stderr, keeping stdout as JSON.")
     clap.add_argument("--batch-size", type=int, default=24, help="Audio clips per batch (default 24).")
+    muq = commands.add_parser("muq-test", help="Replay MuQ caption retrieval on frozen embeddings.")
+    muq.add_argument("bank", type=Path, help="Local MuQ audio and caption embedding bank (NPZ).")
+    muq.add_argument("--adapter", type=Path, help="Compare a fitted caption adapter with the original encoder.")
+    muq.add_argument("--tag-covariance", type=Path,
+                     help="Also rerank the first five adapted results using a training covariance NPZ.")
     music = commands.add_parser("music-test", help="Test a music retrieval profile on held-out SBS comparisons.")
     music.add_argument("dataset", type=Path, help="SBS-Music-Training dataset directory.")
     music.add_argument("--profile", required=True, choices=("mert", "mert-mixed", "clap", "music-clap", "muq", "hybrid", "custom"))
@@ -137,14 +157,19 @@ def main() -> None:
 
             result = evaluate(args.dataset, args.base, args.model, args.device, args.batch_size, progress)
             print(json.dumps(result, indent=2, allow_nan=False))
-        elif args.command == "music-test":
+        elif args.command in ("music-test", "muq-test"):
             try:
-                from bench.music import evaluate
+                if args.command == "muq-test":
+                    from bench.muq import evaluate
+                    result = evaluate(args.bank, args.adapter, args.tag_covariance)
+                else:
+                    from bench.music import evaluate
+                    result = evaluate(args.dataset, args.profile, args.axis, args.weights)
             except ModuleNotFoundError as exc:
                 if exc.name != "numpy":
                     raise
-                parser.exit(1, "music-test requires NumPy. Install the music extra with: pip install '.[music]'\n")
-            print(json.dumps(evaluate(args.dataset, args.profile, args.axis, args.weights), indent=2, allow_nan=False))
+                parser.exit(1, f"{args.command} requires NumPy. Install the music extra with: pip install '.[music]'\n")
+            print(json.dumps(result, indent=2, allow_nan=False))
         elif args.command == "compbench-export":
             export_compbench(args.run_dir, args.prompts, args.bundle)
         else:
@@ -152,6 +177,8 @@ def main() -> None:
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, OverflowError) as exc:
         if args.command == "clap-test" and isinstance(exc, OSError):
             parser.exit(1, "bench: cannot read local CLAP-SBS inputs. Check the dataset and model directories.\n")
+        if args.command == "muq-test" and isinstance(exc, OSError):
+            parser.exit(1, "bench: cannot read local MuQ inputs. Check the embedding bank and adapter.\n")
         if args.command == "clap-report":
             parser.exit(1, "bench: unreadable or invalid CLAP-SBS test measurements\n")
         if args.command in ("llm-report", "llm-export"):
